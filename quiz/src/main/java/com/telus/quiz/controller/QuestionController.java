@@ -1,0 +1,35 @@
+package com.telus.quiz.controller;
+
+import com.telus.quiz.model.Question;
+import com.telus.quiz.service.QuestionService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+
+@RequestMapping("question")
+@RestController
+public class QuestionController {
+
+    @Autowired
+    QuestionService questionService;
+    @GetMapping("allQuestions")
+    public ResponseEntity<List<Question>> getAllQuestions(){
+        return questionService.getAllQuestions();
+    }
+    @GetMapping("category/{category}")
+    public ResponseEntity<List<Question>> getQuestionsByCategory(@PathVariable String category){
+        return questionService.getQuestionsByCategory(category);
+    }
+    @PostMapping("add")
+    public ResponseEntity<String> addQuestion(@RequestBody Question question){
+        return questionService.addQuestion(question);
+    }
+//    @DeleteMapping("deletequestion/{id}")
+//    public String deleteQuestion(@PathVariable("id") Integer id)
+//    {
+//        return questionService.deleteQuestion(id);
+//    }
+}
